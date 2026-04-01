@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vote — VoteBox</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="logo"><span>🗳️</span> VOTEBOX</div>
+
+    <!-- Waiting for poll -->
+    <div id="waiting-view">
+      <div class="waiting-screen">
+        <div class="icon">⏳</div>
+        <h2 id="session-name"></h2>
+        <p>Waiting for the host to start a poll...</p>
+        <p class="mt-16" style="font-size: 0.85rem; color: var(--text-muted);">
+          Joined as <strong id="display-username"></strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- Active poll -->
+    <div id="poll-view" class="hidden">
+      <div class="poll-status active" id="poll-status-badge">Live</div>
+      <div class="question-display" id="poll-question"></div>
+      <div id="vote-info" class="mb-16" style="font-size: 0.85rem; color: var(--text-muted);"></div>
+      <div class="vote-options" id="vote-options"></div>
+    </div>
+
+    <!-- Poll ended -->
+    <div id="ended-view" class="hidden">
+      <div class="waiting-screen">
+        <div class="icon">✅</div>
+        <h2>Poll ended!</h2>
+        <p>Waiting for the next question...</p>
+      </div>
+    </div>
+
+    <!-- Session ended -->
+    <div id="session-ended-view" class="hidden">
+      <div class="waiting-screen">
+        <div class="icon">👋</div>
+        <h2>Session has ended</h2>
+        <p>Thanks for participating!</p>
+        <a href="/join.html" class="btn btn-primary mt-16">Join Another Session</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/user.js"></script>
+</body>
+</html>

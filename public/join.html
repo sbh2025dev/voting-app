@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Session — VoteBox</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="logo"><span>🗳️</span> VOTEBOX</div>
+
+    <div id="join-form">
+      <h1>Join a Voting Session</h1>
+      <p class="subtitle">Enter a session code or scan a QR code to get started.</p>
+
+      <div id="error-msg" class="alert alert-error hidden"></div>
+
+      <div class="card">
+        <div class="form-group">
+          <label>Session Code</label>
+          <input type="text" id="session-code" placeholder="e.g. ABC123" maxlength="6"
+                 style="text-transform: uppercase; font-family: 'Space Mono', monospace; font-size: 1.3rem; letter-spacing: 4px; text-align: center;">
+        </div>
+        <div class="form-group">
+          <label>Your Display Name</label>
+          <input type="text" id="username" placeholder="Pick a username" maxlength="30">
+        </div>
+        <button id="join-btn" class="btn btn-primary btn-block" onclick="joinSession()">
+          Join Session →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/join.js"></script>
+</body>
+</html>

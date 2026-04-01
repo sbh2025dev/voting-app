@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — VoteBox</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container wide">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+      <div class="logo" style="margin-bottom: 0;"><span>🗳️</span> VOTEBOX</div>
+      <div>
+        <span id="admin-name" style="color: var(--text-muted); margin-right: 12px;"></span>
+        <button class="btn btn-outline" onclick="logout()" style="padding: 8px 16px; font-size: 0.85rem;">Log Out</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('active')">Active Session</button>
+      <button class="tab" onclick="switchTab('history')">History</button>
+    </div>
+
+    <!-- ─── Active Session Tab ──────────────── -->
+    <div id="active-tab">
+
+      <!-- No active session -->
+      <div id="no-session">
+        <div class="card" style="text-align: center; padding: 40px;">
+          <h2>No active session</h2>
+          <p class="subtitle" style="margin-bottom: 24px;">Create a new session to start polling your audience.</p>
+          <div class="form-group" style="max-width: 400px; margin: 0 auto 16px;">
+            <input type="text" id="new-session-name" placeholder="e.g. CS101 Lecture 5">
+          </div>
+          <button class="btn btn-primary" onclick="createSession()">Create Session →</button>
+        </div>
+      </div>
+
+      <!-- Active session view -->
+      <div id="session-view" class="hidden">
+        <!-- QR + Info -->
+        <div class="card highlight">
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+            <div class="qr-container" style="padding: 0;">
+              <img id="qr-image" alt="QR Code" style="width: 160px; height: 160px;">
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+              <h2 id="active-session-name" style="margin-bottom: 4px;"></h2>
+              <div class="session-code" id="active-session-code"></div>
+              <div class="join-url" id="join-url"></div>
+              <div class="stats-bar" style="border: none; margin-top: 12px; margin-bottom: 0;">
+                <div class="stat">
+                  <div class="stat-value" id="user-count">0</div>
+                  <div class="stat-label">Connected</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value" id="poll-count">0</div>
+                  <div class="stat-label">Polls</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Poll Creator -->
+        <div class="card" id="poll-creator">
+          <h2>Add a Poll</h2>
+          <div class="form-group">
+            <label>Question</label>
+            <input type="text" id="poll-question" placeholder="What is your favorite...?">
+          </div>
+          <label>Options</label>
+          <div class="option-inputs" id="option-inputs">
+            <div class="option-row">
+              <input type="text" placeholder="Option 1" class="poll-option-input">
+              <button class="remove-btn" onclick="removeOption(this)">×</button>
+            </div>
+            <div class="option-row">
+              <input type="text" placeholder="Option 2" class="poll-option-input">
+              <button class="remove-btn" onclick="removeOption(this)">×</button>
+            </div>
+          </div>
+          <div class="btn-group mb-16">
+            <button class="btn btn-outline" onclick="addOption()">+ Add Option</button>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="addPoll()">Add Poll</button>
+        </div>
+
+        <!-- Poll Queue -->
+        <div id="poll-queue"></div>
+
+        <hr class="divider">
+        <button class="btn btn-danger btn-block" onclick="endSession()">End Session</button>
+      </div>
+    </div>
+
+    <!-- ─── History Tab ─────────────────────── -->
+    <div id="history-tab" class="hidden">
+      <div id="history-list" class="session-list"></div>
+      <div id="history-detail" class="hidden"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

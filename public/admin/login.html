@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — VoteBox</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="logo"><span>🗳️</span> VOTEBOX</div>
+
+    <h1>Admin Login</h1>
+    <p class="subtitle">Log in to create and manage voting sessions.</p>
+
+    <div id="error-msg" class="alert alert-error hidden"></div>
+    <div id="success-msg" class="alert alert-success hidden"></div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Log In</button>
+      <button class="tab" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form" class="card">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="login-username" placeholder="admin">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary btn-block" onclick="login()">Log In →</button>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-form" class="card hidden">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="reg-username" placeholder="Choose a username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="At least 4 characters">
+      </div>
+      <button class="btn btn-primary btn-block" onclick="register()">Create Account →</button>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('register-form').classList.toggle('hidden', tab !== 'register');
+      hideMessages();
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('error-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      document.getElementById('success-msg').classList.add('hidden');
+    }
+
+    function showSuccess(msg) {
+      const el = document.getElementById('success-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      document.getElementById('error-msg').classList.add('hidden');
+    }
+
+    function hideMessages() {
+      document.getElementById('error-msg').classList.add('hidden');
+      document.getElementById('success-msg').classList.add('hidden');
+    }
+
+    async function login() {
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      if (!username || !password) return showError('Please fill in all fields');
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) return showError(data.error);
+        window.location.href = '/admin/dashboard.html';
+      } catch (err) {
+        showError('Connection failed');
+      }
+    }
+
+    async function register() {
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+      if (!username || !password) return showError('Please fill in all fields');
+
+      try {
+        const res = await fetch('/api/admin/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) return showError(data.error);
+        window.location.href = '/admin/dashboard.html';
+      } catch (err) {
+        showError('Connection failed');
+      }
+    }
+
+    // Enter key
+    document.getElementById('login-password').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+    document.getElementById('reg-password').addEventListener('keydown', e => { if (e.key === 'Enter') register(); });
+
+    // Check if already logged in
+    fetch('/api/admin/me').then(r => {
+      if (r.ok) window.location.href = '/admin/dashboard.html';
+    });
+  </script>
+</body>
+</html>
